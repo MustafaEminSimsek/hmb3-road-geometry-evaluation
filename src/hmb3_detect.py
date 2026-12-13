@@ -17,7 +17,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 def decode(data):
     image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     if image is None:
-        raise ValueError("Could not decode a JPEG.")
+        raise ValueError("Could not decode an image.")
     return image
 
 
@@ -219,7 +219,7 @@ def main():
     parser.add_argument("--candidate", type=Path, help="Compare one image with a video frame.")
     parser.add_argument("--frame", type=int, help="Zero-based reference frame for --candidate.")
     parser.add_argument("--output", type=Path,
-                        default=RESULTS_DIR / "appearance" / "hmb3_results.csv")
+                        default=RESULTS_DIR / "archive" / "appearance" / "hmb3_results.csv")
     parser.add_argument("--evaluate", type=Path, metavar="REPORT_JSON")
     parser.add_argument("--previews", type=Path)
     parser.add_argument("--road-model", type=Path, metavar="UNET_ONNX")

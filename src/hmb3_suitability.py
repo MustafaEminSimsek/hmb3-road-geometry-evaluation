@@ -185,17 +185,17 @@ def archive_entries(archive, frame_prefix=""):
     entries = []
     for name in archive.namelist():
         path = Path(name)
-        if path.suffix.lower() not in (".jpg", ".jpeg"):
+        if path.suffix.lower() not in (".jpg", ".jpeg", ".png"):
             continue
         if not path.stem.startswith(frame_prefix):
-            raise ValueError(f"Unexpected JPEG name: {name}")
+            raise ValueError(f"Unexpected image name: {name}")
         number = path.stem[len(frame_prefix):]
         if not number.isdecimal():
             raise ValueError(f"Expected a numeric frame key: {name}")
         entries.append((int(number), name))
     entries.sort()
     if not entries or len({key for key, _ in entries}) != len(entries):
-        raise ValueError("Expected unique numeric JPEG keys.")
+        raise ValueError("Expected unique numeric image keys.")
     return entries
 
 
@@ -266,7 +266,7 @@ def main():
     parser.add_argument("--frame-prefix", help="Filename prefix for an indexed HMB3 ZIP.")
     parser.add_argument("--model", type=Path,
                         default=PROJECT_ROOT / "models" / "segformer_cityscapes.onnx")
-    parser.add_argument("--output", type=Path, default=RESULTS_DIR / "suitability")
+    parser.add_argument("--output", type=Path, default=RESULTS_DIR / "instructpix2pix" / "scan")
     parser.add_argument("--road-threshold", type=float, default=.90)
     parser.add_argument("--boundary-threshold", type=float, default=.40)
     parser.add_argument("--stride", type=int, default=1)

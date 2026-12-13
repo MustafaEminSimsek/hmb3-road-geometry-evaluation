@@ -1,0 +1,341 @@
+{
+  "pair_count_per_dataset": 5614,
+  "road_threshold": 0.9,
+  "boundary_threshold": 0.4,
+  "datasets": {
+    "instructpix2pix": {
+      "counts": {
+        "uygun": 2279,
+        "uygunsuz": 3335,
+        "inceleme": 0
+      },
+      "rate_of_all": {
+        "uygun": 0.40594941218382613,
+        "uygunsuz": 0.5940505878161738,
+        "inceleme": 0.0
+      },
+      "reasons": {
+        "iki_esik_gecti": 2279,
+        "boundary_iou_esik_alti": 2387,
+        "road_iou_esik_alti": 948
+      },
+      "road_only_pass_among_evaluable": 4666,
+      "road_only_evaluable_count": 5614,
+      "alignment_below_035": 0,
+      "metrics_all": {
+        "road_iou": {
+          "count": 5614,
+          "median": 0.9532815348713537
+        },
+        "boundary_iou": {
+          "count": 5614,
+          "median": 0.3638306959180004
+        },
+        "alignment": {
+          "count": 5614,
+          "median": 0.9684612452983856
+        }
+      }
+    },
+    "lucyrestyle": {
+      "counts": {
+        "uygun": 60,
+        "uygunsuz": 5554,
+        "inceleme": 0
+      },
+      "rate_of_all": {
+        "uygun": 0.010687566797292483,
+        "uygunsuz": 0.9893124332027076,
+        "inceleme": 0.0
+      },
+      "reasons": {
+        "road_iou_esik_alti": 4221,
+        "boundary_iou_esik_alti": 1333,
+        "iki_esik_gecti": 60
+      },
+      "road_only_pass_among_evaluable": 1393,
+      "road_only_evaluable_count": 5614,
+      "alignment_below_035": 2538,
+      "metrics_all": {
+        "road_iou": {
+          "count": 5614,
+          "median": 0.8396410390586809
+        },
+        "boundary_iou": {
+          "count": 5614,
+          "median": 0.12400279074957474
+        },
+        "alignment": {
+          "count": 5614,
+          "median": 0.3696478456258774
+        }
+      }
+    },
+    "automold": {
+      "counts": {
+        "uygun": 1246,
+        "uygunsuz": 4368,
+        "inceleme": 0
+      },
+      "rate_of_all": {
+        "uygun": 0.22194513715710723,
+        "uygunsuz": 0.7780548628428927,
+        "inceleme": 0.0
+      },
+      "reasons": {
+        "road_iou_esik_alti": 2162,
+        "boundary_iou_esik_alti": 2206,
+        "iki_esik_gecti": 1246
+      },
+      "road_only_pass_among_evaluable": 3452,
+      "road_only_evaluable_count": 5614,
+      "alignment_below_035": 0,
+      "metrics_all": {
+        "road_iou": {
+          "count": 5614,
+          "median": 0.9243397892794243
+        },
+        "boundary_iou": {
+          "count": 5614,
+          "median": 0.263408050780472
+        },
+        "alignment": {
+          "count": 5614,
+          "median": 0.973298192024231
+        }
+      }
+    },
+    "qwen": {
+      "counts": {
+        "uygun": 9,
+        "uygunsuz": 5605,
+        "inceleme": 0
+      },
+      "rate_of_all": {
+        "uygun": 0.0016031350195938724,
+        "uygunsuz": 0.9983968649804061,
+        "inceleme": 0.0
+      },
+      "reasons": {
+        "road_iou_esik_alti": 3155,
+        "boundary_iou_esik_alti": 2450,
+        "iki_esik_gecti": 9
+      },
+      "road_only_pass_among_evaluable": 2459,
+      "road_only_evaluable_count": 5614,
+      "alignment_below_035": 1437,
+      "metrics_all": {
+        "road_iou": {
+          "count": 5614,
+          "median": 0.8879478628586863
+        },
+        "boundary_iou": {
+          "count": 5614,
+          "median": 0.1377668059606614
+        },
+        "alignment": {
+          "count": 5614,
+          "median": 0.4292248487472534
+        }
+      }
+    },
+    "automold_adv": {
+      "counts": {
+        "uygun": 540,
+        "uygunsuz": 5074,
+        "inceleme": 0
+      },
+      "rate_of_all": {
+        "uygun": 0.09618810117563235,
+        "uygunsuz": 0.9038118988243676,
+        "inceleme": 0.0
+      },
+      "reasons": {
+        "road_iou_esik_alti": 3447,
+        "boundary_iou_esik_alti": 1627,
+        "iki_esik_gecti": 540
+      },
+      "road_only_pass_among_evaluable": 2167,
+      "road_only_evaluable_count": 5614,
+      "alignment_below_035": 0,
+      "metrics_all": {
+        "road_iou": {
+          "count": 5614,
+          "median": 0.8678186555844268
+        },
+        "boundary_iou": {
+          "count": 5614,
+          "median": 0.17448081342149402
+        },
+        "alignment": {
+          "count": 5614,
+          "median": 0.8598854243755341
+        }
+      }
+    },
+    "lucyrestyle_adv": {
+      "counts": {
+        "uygun": 107,
+        "uygunsuz": 5507,
+        "inceleme": 0
+      },
+      "rate_of_all": {
+        "uygun": 0.01905949412183826,
+        "uygunsuz": 0.9809405058781617,
+        "inceleme": 0.0
+      },
+      "reasons": {
+        "boundary_iou_esik_alti": 1311,
+        "road_iou_esik_alti": 4196,
+        "iki_esik_gecti": 107
+      },
+      "road_only_pass_among_evaluable": 1418,
+      "road_only_evaluable_count": 5614,
+      "alignment_below_035": 2884,
+      "metrics_all": {
+        "road_iou": {
+          "count": 5614,
+          "median": 0.8112654960004875
+        },
+        "boundary_iou": {
+          "count": 5614,
+          "median": 0.13741733988783908
+        },
+        "alignment": {
+          "count": 5614,
+          "median": 0.3447713851928711
+        }
+      }
+    },
+    "qwen_adv": {
+      "counts": {
+        "uygun": 16,
+        "uygunsuz": 5598,
+        "inceleme": 0
+      },
+      "rate_of_all": {
+        "uygun": 0.0028500178126113287,
+        "uygunsuz": 0.9971499821873887,
+        "inceleme": 0.0
+      },
+      "reasons": {
+        "road_iou_esik_alti": 4377,
+        "boundary_iou_esik_alti": 1221,
+        "iki_esik_gecti": 16
+      },
+      "road_only_pass_among_evaluable": 1237,
+      "road_only_evaluable_count": 5614,
+      "alignment_below_035": 725,
+      "metrics_all": {
+        "road_iou": {
+          "count": 5614,
+          "median": 0.8001745758156891
+        },
+        "boundary_iou": {
+          "count": 5614,
+          "median": 0.11003591114934513
+        },
+        "alignment": {
+          "count": 5614,
+          "median": 0.5347364246845245
+        }
+      }
+    }
+  },
+  "all_datasets_pass": 0,
+  "decision_combinations": {
+    "uygun/uygun/uygun/uygunsuz/uygun/uygun/uygunsuz": 2,
+    "uygun/uygun/uygun/uygunsuz/uygun/uygunsuz/uygun": 1,
+    "uygun/uygun/uygun/uygunsuz/uygun/uygunsuz/uygunsuz": 26,
+    "uygun/uygun/uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 10,
+    "uygun/uygun/uygunsuz/uygunsuz/uygun/uygun/uygunsuz": 1,
+    "uygun/uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 7,
+    "uygun/uygunsuz/uygun/uygun/uygunsuz/uygunsuz/uygunsuz": 4,
+    "uygun/uygunsuz/uygun/uygunsuz/uygun/uygun/uygun": 1,
+    "uygun/uygunsuz/uygun/uygunsuz/uygun/uygun/uygunsuz": 34,
+    "uygun/uygunsuz/uygun/uygunsuz/uygun/uygunsuz/uygun": 2,
+    "uygun/uygunsuz/uygun/uygunsuz/uygun/uygunsuz/uygunsuz": 345,
+    "uygun/uygunsuz/uygun/uygunsuz/uygunsuz/uygun/uygunsuz": 14,
+    "uygun/uygunsuz/uygun/uygunsuz/uygunsuz/uygunsuz/uygun": 2,
+    "uygun/uygunsuz/uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 426,
+    "uygun/uygunsuz/uygunsuz/uygun/uygunsuz/uygunsuz/uygun": 1,
+    "uygun/uygunsuz/uygunsuz/uygun/uygunsuz/uygunsuz/uygunsuz": 1,
+    "uygun/uygunsuz/uygunsuz/uygunsuz/uygun/uygunsuz/uygunsuz": 31,
+    "uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygun/uygunsuz": 21,
+    "uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygun": 4,
+    "uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 1346,
+    "uygunsuz/uygun/uygun/uygunsuz/uygun/uygun/uygunsuz": 1,
+    "uygunsuz/uygun/uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 5,
+    "uygunsuz/uygun/uygunsuz/uygunsuz/uygunsuz/uygun/uygunsuz": 1,
+    "uygunsuz/uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 6,
+    "uygunsuz/uygunsuz/uygun/uygunsuz/uygun/uygun/uygunsuz": 3,
+    "uygunsuz/uygunsuz/uygun/uygunsuz/uygun/uygunsuz/uygunsuz": 71,
+    "uygunsuz/uygunsuz/uygun/uygunsuz/uygunsuz/uygun/uygunsuz": 5,
+    "uygunsuz/uygunsuz/uygun/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 294,
+    "uygunsuz/uygunsuz/uygunsuz/uygun/uygunsuz/uygunsuz/uygunsuz": 3,
+    "uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygun/uygunsuz/uygunsuz": 22,
+    "uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygun/uygunsuz": 24,
+    "uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygun": 5,
+    "uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz/uygunsuz": 2895
+  },
+  "decision_combination_order": [
+    "instructpix2pix",
+    "lucyrestyle",
+    "automold",
+    "qwen",
+    "automold_adv",
+    "lucyrestyle_adv",
+    "qwen_adv"
+  ],
+  "automold_to_adv": {
+    "uygun": {
+      "uygun": 486,
+      "uygunsuz": 760,
+      "inceleme": 0
+    },
+    "uygunsuz": {
+      "uygun": 54,
+      "uygunsuz": 4314,
+      "inceleme": 0
+    },
+    "inceleme": {
+      "uygun": 0,
+      "uygunsuz": 0,
+      "inceleme": 0
+    }
+  },
+  "lucyrestyle_to_adv": {
+    "uygun": {
+      "uygun": 5,
+      "uygunsuz": 55,
+      "inceleme": 0
+    },
+    "uygunsuz": {
+      "uygun": 102,
+      "uygunsuz": 5452,
+      "inceleme": 0
+    },
+    "inceleme": {
+      "uygun": 0,
+      "uygunsuz": 0,
+      "inceleme": 0
+    }
+  },
+  "qwen_to_adv": {
+    "uygun": {
+      "uygun": 1,
+      "uygunsuz": 8,
+      "inceleme": 0
+    },
+    "uygunsuz": {
+      "uygun": 15,
+      "uygunsuz": 5590,
+      "inceleme": 0
+    },
+    "inceleme": {
+      "uygun": 0,
+      "uygunsuz": 0,
+      "inceleme": 0
+    }
+  }
+}

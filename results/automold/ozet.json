@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "uygun": 1246,
+    "uygunsuz": 4368,
+    "inceleme": 0
+  },
+  "rate_of_all": {
+    "uygun": 0.22194513715710723,
+    "uygunsuz": 0.7780548628428927,
+    "inceleme": 0.0
+  },
+  "reasons": {
+    "road_iou_esik_alti": 2162,
+    "boundary_iou_esik_alti": 2206,
+    "iki_esik_gecti": 1246
+  },
+  "road_only_pass_among_evaluable": 3452,
+  "road_only_evaluable_count": 5614,
+  "alignment_below_035": 0,
+  "metrics_all": {
+    "road_iou": {
+      "count": 5614,
+      "median": 0.9243397892794243
+    },
+    "boundary_iou": {
+      "count": 5614,
+      "median": 0.263408050780472
+    },
+    "alignment": {
+      "count": 5614,
+      "median": 0.973298192024231
+    }
+  }
+}

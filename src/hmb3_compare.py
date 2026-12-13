@@ -139,19 +139,19 @@ def compare(ip2p_path, lucy_path, output, rule="road_boundary_and_quality_checks
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ip2p", type=Path, default=RESULTS_DIR / "suitability" / "uygunluk.csv")
-    parser.add_argument("--lucy", type=Path, default=RESULTS_DIR / "lucyrestyle" / "uygunluk.csv")
+    parser.add_argument("--ip2p", type=Path, default=RESULTS_DIR / "instructpix2pix" / "scan" / "uygunluk.csv")
+    parser.add_argument("--lucy", type=Path, default=RESULTS_DIR / "lucyrestyle" / "scan" / "uygunluk.csv")
     parser.add_argument("--output", type=Path)
     rules = parser.add_mutually_exclusive_group()
     rules.add_argument("--road-only", action="store_true", help="Decide using only Road IoU.")
     rules.add_argument("--mask-only", action="store_true", help="Decide using Road and Boundary IoU.")
     args = parser.parse_args()
     if args.mask_only:
-        rule, folder = "road_and_boundary_iou", "comparison_mask_only"
+        rule, folder = "road_and_boundary_iou", "archive/comparison_mask_only"
     elif args.road_only:
-        rule, folder = "road_iou_only", "comparison_road_only"
+        rule, folder = "road_iou_only", "archive/comparison_road_only"
     else:
-        rule, folder = "road_boundary_and_quality_checks", "comparison"
+        rule, folder = "road_boundary_and_quality_checks", "archive/comparison"
     compare(args.ip2p, args.lucy, args.output or RESULTS_DIR / folder, rule)
 
 

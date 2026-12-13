@@ -1,5 +1,44 @@
 # HMB3 sürüş görüntüsü analizi
 
+## Güncel sonuçlar
+
+Yedi veri setinin sayılarını, karar tablolarını ve işaretli örneklerini [sonuç dizininde](results/README.md) bulabilirsiniz. [Sunum grafiği](results/genel_karsilastirma/sunum_sonuc_grafigi.png)
+
+Qwen ADV arşivindeki kareler zaman damgaları doğrulanarak `data/hmb3_qwen_adv_frames.zip` dosyasına aktarıldı.
+
+```powershell
+python src/hmb3_suitability.py --archive data/hmb3_qwen_adv_frames.zip --output results/qwen_adv/scan
+python src/hmb3_compare_automold.py --qwen-adv
+```
+
+LucyRestyle ADV taramasını ve güncel karşılaştırmayı proje kökünden çalıştırabilirsiniz.
+
+```powershell
+python src/hmb3_suitability.py --archive data/hmb3_lucyrestyle_adv_frames.zip --frame-prefix hmb3_lucyedit_ --output results/lucyrestyle_adv/scan
+python src/hmb3_compare_automold.py --lucyrestyle-adv
+```
+
+AutoMold ADV taramasını ve beş veri setinin güncel karşılaştırmasını yeniden üretmek için aşağıdaki komutları kullanın.
+
+```powershell
+python src/hmb3_suitability.py --archive data/automold_adv_frames.zip --output results/automold_adv/scan
+python src/hmb3_compare_automold.py --automold-adv
+```
+
+AutoMold arşivindeki PNG karelerin tamamı HMB3 kaynak zaman damgalarıyla eşleştirilir. AutoMold taramasını ve üç veri seti için iki maskeye dayalı karşılaştırmayı yeniden üretmek için proje kökünde çalıştırın.
+
+```powershell
+python src/hmb3_suitability.py --archive data/automold_frames.zip --output results/automold/scan
+python src/hmb3_compare_automold.py
+```
+
+Qwen kareleri, `first_2500_frames_qwen.gz` ve `remaining_qwen_frames.gz` parçalarından özgün PNG dosyaları olarak `data/hmb3_qwen_frames.zip` arşivine birleştirildi. Her parçanın zaman damgaları HMB3 referans dizisindeki karşılık gelen aralıkla doğrulandı. Birleşik arşivle Qwen taramasını ve dört veri setinin karşılaştırmasını yeniden üretmek için aşağıdaki komutları kullanın.
+
+```powershell
+python src/hmb3_suitability.py --archive data/hmb3_qwen_frames.zip --output results/qwen/scan
+python src/hmb3_compare_automold.py --qwen
+```
+
 ## Proje yapısı
 
 | Klasör | İçerik |
@@ -8,14 +47,14 @@
 | [data/](data/) | Orijinal video ve düzenlenmiş karelerin ZIP arşivi |
 | [models/](models/) | SegFormer ONNX ağırlığı |
 | [docs/](docs/) | Çalışmada kullanılan bilimsel kaynakların PDF dosyaları |
-| [results/suitability/](results/suitability/) | Nihai uygunluk tablosu, özet ve [işaretli örnekler](results/suitability/examples/) |
+| [results/instructpix2pix/](results/instructpix2pix/) | Nihai uygunluk tablosu, özet ve [işaretli örnekler](results/instructpix2pix/examples/) |
 | [results/lucyrestyle/](results/lucyrestyle/) | LucyRestyle uygunluk tablosu ve işaretli örnekleri |
-| [results/comparison/](results/comparison/) | InstructPix2Pix ve LucyRestyle için kare bazında karşılaştırma |
-| [results/appearance/](results/appearance/) | İlk görünüm farkı deneyi ve önizlemeler |
-| [results/experiments/](results/experiments/) | Pilot çalışma, JPEG kontrolleri ve 0,60 kenar eşiği sonuçları |
+| [results/archive/comparison/](results/archive/comparison/) | InstructPix2Pix ve LucyRestyle için kare bazında karşılaştırma |
+| [results/archive/appearance/](results/archive/appearance/) | İlk görünüm farkı deneyi ve önizlemeler |
+| [results/archive/experiments/](results/archive/experiments/) | Pilot çalışma, JPEG kontrolleri ve 0,60 kenar eşiği sonuçları |
 | `.local/` | Bu bilgisayarda kullanılan çalışma zamanı paketleri ve önbellek |
 
-Nihai uygunluk sonuçları [uygunluk.csv](results/suitability/uygunluk.csv) dosyasındadır. Aşağıdaki komutları proje kökünden çalıştırın. Mevcut sonuçları saklayarak yeni bir çalışma yapmak için `--output` ile farklı bir konum seçin.
+Nihai uygunluk sonuçları [uygunluk.csv](results/instructpix2pix/uygunluk.csv) dosyasındadır. Aşağıdaki komutları proje kökünden çalıştırın. Mevcut sonuçları saklayarak yeni bir çalışma yapmak için `--output` ile farklı bir konum seçin.
 
 ## Bilimsel kaynaklar
 
@@ -39,7 +78,7 @@ Python ortamına gereken paketleri kurun.
 
 ```powershell
 python -m pip install -r requirements.txt
-python src/hmb3_detect.py --evaluate results/appearance/hmb3_evaluation.json --previews results/appearance/previews
+python src/hmb3_detect.py --evaluate results/archive/appearance/hmb3_evaluation.json --previews results/archive/appearance/previews
 ```
 
 Varsayılan girdiler `data/` içindeki HMB3 MP4 ve ZIP dosyalarıdır. Program ZIP'teki sayısal zaman damgalarını sıralar ve bunları videonun kare sırasıyla eşleştirir. Farklı girdiler için `--video`, `--archive` ve `--output` seçenekleri vardır. Toplu giriş, kesintisiz ve aynı sıra ile hazırlanmış bir video/ZIP çifti gerektirir. Referans kare numarası bilinen tek bir görsel için aşağıdaki komut JSON sonucu verir. İlk kare 0 numaralıdır.
@@ -57,7 +96,7 @@ Orijinal kare adayla aynı boyuta getirilir. Görünüm skoru, küçültülmüş
 Makalenin III-B bölümündeki yol sınıfı benzerliği iki ikili yol maskesinin Jaccard benzerliğiyle hesaplanır. U-Net çıktıları mevcutsa CSV'deki `oc_tss` bu skoru, `road_validation` ise varsayılan 0,90 eşiğiyle yol geometrisi kararını verir. Görünüm etiketi bu skordan bağımsız hesaplanır. Yol maskeleriyle birlikte referans yol ve arka plan alanlarının görünüm farkları da kaydedilir.
 
 ```powershell
-python src/hmb3_detect.py --road-model road_unet.onnx --model-width 512 --model-height 384 --previews results/appearance/previews
+python src/hmb3_detect.py --road-model road_unet.onnx --model-width 512 --model-height 384 --previews results/archive/appearance/previews
 ```
 
 Bu komuttaki ONNX modeli, RGB, [0,1] ölçeğinde NCHW giriş ve [1,1,H,W] biçiminde yol olasılığı çıkışı vermelidir. Model farklı normalizasyon gerektiriyorsa bu dönüşüm ONNX dışa aktarımına eklenmelidir. Yazarların model arşivi dört sürüş modeli içeriyor. İlk görünüm değerlendirmesinin CSV dosyasında U-Net yol skoru boş ve yol doğrulaması `unavailable` olarak kalır. HMB3 üzerinde SegFormer ile üretilen yol skorları aşağıdaki uygunluk komutunun çıktısındadır.
@@ -103,21 +142,21 @@ Otomatik kararlar modelin çıkardığı maskelere bağlıdır. Düşük skor, g
 | 448 | 0,954 | 0,214 | Uygunsuz | Şerit çizgileri görsel olarak benzer konumda. Özellikle sağ banket, iki yol maskesinde farklı yerde bitiyor. Otomatik eleme görsel inceleme gerektiriyor. |
 | 4872 | 0,872 | 0,141 | Uygunsuz | Düzenlenmiş karede orijinal araçların bulunduğu bölgede şemsiyeli bir yaya beliriyor. Sarı kutular bu farkı elle işaretliyor. |
 
-İşaretli görseller `results/suitability/examples` klasöründedir. Pilot, 56 karede bir alınan 101 çiftten oluşur. Road IoU 0,90 ve Boundary IoU 0,40 eşiklerinde pilotta 40 çift geçer, 61 çift elenir. [JPEG kontrol tablosu](results/experiments/boundary_060_pilot/jpeg60_kontrol.csv)
+İşaretli görseller `results/instructpix2pix/examples` klasöründedir. Pilot, 56 karede bir alınan 101 çiftten oluşur. Road IoU 0,90 ve Boundary IoU 0,40 eşiklerinde pilotta 40 çift geçer, 61 çift elenir. [JPEG kontrol tablosu](results/archive/experiments/boundary_060_pilot/jpeg60_kontrol.csv)
 
 ### Tam arşiv sonuçları
 
 5.614 eşleşmenin 2.279'u uygun, 3.327'si uygunsuz ve 8'i inceleme olarak işaretlendi. Yalnızca kenar eşiğinde elenen çift sayısı 2.387. Boundary IoU eşiği 0,50 olsaydı 1.068, 0,60 olsaydı 425 çift iki eşiği de geçecekti.
 
-- [Kare bazında uygunluk sonuçları](results/suitability/uygunluk.csv)
-- [Sınıf sayıları, eşik karşılaştırması ve model özeti](results/suitability/ozet.json)
+- [İlk taramanın kare bazında sonuçları](results/instructpix2pix/scan/uygunluk.csv)
+- [İlk tarama özeti ve eşik karşılaştırması](results/instructpix2pix/scan/ozet.json)
 
 ### Güncel karşılaştırma · Road IoU ve Boundary IoU
 
 `python src/hmb3_compare.py --mask-only` komutu, Road IoU ≥ 0,90 ve Boundary IoU ≥ 0,40 koşullarını birlikte uygular. Görüntü kenarı benzerliği ve maske alanı ön filtreleri karar dışında kalır. 5.614 çiftte InstructPix2Pix için 2.279, LucyRestyle için 60 çift iki eşiği de geçti. Road IoU eşiğini geçip Boundary IoU'da elenen çift sayısı sırasıyla 2.387 ve 1.333.
 
-- [Kare bazında kararlar](results/comparison_mask_only/kare_bazinda_karsilastirma.csv)
-- [Karşılaştırma özeti](results/comparison_mask_only/ozet.json)
+- [Kare bazında kararlar](results/archive/comparison_mask_only/kare_bazinda_karsilastirma.csv)
+- [Karşılaştırma özeti](results/archive/comparison_mask_only/ozet.json)
 
 ### Tek eşikli karşılaştırma · Yalnızca Road IoU
 
@@ -135,21 +174,21 @@ python src/hmb3_compare.py --road-only
 
 Her iki yöntemde 1.320 kaynak kare eşiği geçti. Önceki kuralla incelemeye ayrılan 2.551 LucyRestyle çiftinden 518’i Road IoU eşiğini geçti, 2.033’ü eşik altında kaldı. Sonuçlar SegFormer-B0 maskeleri üzerinden elde edilmiştir.
 
-- [Yeni ve önceki kararların kare bazında karşılaştırması](results/comparison_road_only/kare_bazinda_karsilastirma.csv)
-- [Ana karşılaştırmanın özeti](results/comparison_road_only/ozet.json)
+- [Yeni ve önceki kararların kare bazında karşılaştırması](results/archive/comparison_road_only/kare_bazinda_karsilastirma.csv)
+- [Ana karşılaştırmanın özeti](results/archive/comparison_road_only/ozet.json)
 
 ### Ek karşılaştırma · Yol alanı, yol kenarı ve ön kontroller
 
 LucyRestyle ZIP dosyasındaki `hmb3_lucyedit_0000.jpg` ile başlayan kare dizisi orijinal videonun sıfır tabanlı kare numarasıyla eşleştirilir. Zaman damgaları mevcut HMB3 InstructPix2Pix arşivinden alınır. Deney iki düzenleme seti için aynı SegFormer-B0 ağırlığını, 512×384 karşılaştırma boyutunu ve 0,90 / 0,40 eşiklerini kullanır. LucyRestyle karelerinin en-boy oranı kaynak kareden farklıdır. Ayrıca yoğun sis, parlama ve karanlık hem maskeyi hem eşleşme güveni skorunu etkileyebilir. Sonuçlar bu iki arşiv için geçerlidir.
 
 ```powershell
-python src/hmb3_suitability.py --archive data/hmb3_lucyrestyle_frames.zip --frame-prefix hmb3_lucyedit_ --output results/lucyrestyle
+python src/hmb3_suitability.py --archive data/hmb3_lucyrestyle_frames.zip --frame-prefix hmb3_lucyedit_ --output results/lucyrestyle/scan
 python src/hmb3_compare.py
 ```
 
 - [LucyRestyle kare sonuçları ve örnekler](results/lucyrestyle/)
-- [Aynı kaynak karede iki düzenlemenin skorlarını karşılaştıran tablo](results/comparison/kare_bazinda_karsilastirma.csv)
-- [Sınıf sayıları, skor medyanları ve ortak karelerin karşılaştırması](results/comparison/ozet.json)
+- [Aynı kaynak karede iki düzenlemenin skorlarını karşılaştıran tablo](results/archive/comparison/kare_bazinda_karsilastirma.csv)
+- [Sınıf sayıları, skor medyanları ve ortak karelerin karşılaştırması](results/archive/comparison/ozet.json)
 
 | 5.614 kaynak karenin sonucu | InstructPix2Pix | LucyRestyle |
 | --- | ---: | ---: |
@@ -159,4 +198,4 @@ python src/hmb3_compare.py
 | Medyan Road IoU | 0,953 | 0,840 |
 | Medyan Boundary IoU | 0,364 | 0,124 |
 
-İki yöntemde de değerlendirilebilen 3.057 karede InstructPix2Pix 1.217, LucyRestyle 47 uygun sonuç verdi. Bunların 37’si ortaktı. LucyRestyle’da 2.538 kare, 0,35 gradyan benzerliği eşiğinin altında kaldı. [Aynı karede iki yöntemin işaretli karşılaştırması](results/comparison/yalniz_ip2p_uygun_04799.jpg)
+İki yöntemde de değerlendirilebilen 3.057 karede InstructPix2Pix 1.217, LucyRestyle 47 uygun sonuç verdi. Bunların 37’si ortaktı. LucyRestyle’da 2.538 kare, 0,35 gradyan benzerliği eşiğinin altında kaldı. [Aynı karede iki yöntemin işaretli karşılaştırması](results/archive/comparison/yalniz_ip2p_uygun_04799.jpg)
